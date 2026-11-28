@@ -11,7 +11,7 @@
   <meta property="og:description" content="Zero-shot folding across four garment categories on a real robot with checks before irreversible actions.">
   <meta property="og:image" content="static/images/purple-trial/before-release.jpg">
   <link rel="icon" type="image/svg+xml" href="static/images/rua-favicon.svg">
-  <link rel="stylesheet" href="page.css?v=four-panel-animation-12">
+  <link rel="stylesheet" href="page.css?v=general-manipulation-13">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -125,6 +125,29 @@
 
     <section class="section page-width closing-section">
       <div class="closing-grid"><div><p class="eyebrow">LIMITATIONS</p><h2>Neatness remains<br>the open problem.</h2></div><div><p>Every trial starts with one garment laid flat. Only 15 of 30 trials earn the flatness bonus, and execution takes 22.96 minutes per trial on average. The next challenge is deciding which stages need another observation without losing the opportunity to correct the fold.</p></div></div>
+    </section>
+
+    <section id="general-manipulation" class="section general-manipulation-section">
+      <div class="page-width">
+        <div class="section-head"><span class="section-index">07</span><div><p class="eyebrow">GENERAL-PURPOSE MANIPULATION</p><h2>Our RUA goes<br>beyond folding.</h2></div></div>
+        <p class="section-lede">Our RUA supports general-purpose manipulation. These additional experiments on the Franka platform show writing and ball balancing.</p>
+        <div class="general-demo-grid">
+          <figure class="general-demo">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="static/images/general-manipulation/writing-poster.jpg">
+              <img src="static/images/general-manipulation/writing.webp" width="960" height="540" loading="lazy" decoding="async" alt="A Franka robot writes a sentence with a pen, followed by a photograph of the written result.">
+            </picture>
+            <figcaption><h3>Writing</h3><p>A recorded writing sequence, followed by a photograph of the result.</p><a href="static/videos/general-manipulation/franka-writing.mp4" target="_blank" rel="noopener">Open recording</a></figcaption>
+          </figure>
+          <figure class="general-demo">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="static/images/general-manipulation/ball-poster.jpg">
+              <img src="static/images/general-manipulation/ball-balancing.webp" width="960" height="540" loading="lazy" decoding="async" alt="Two Franka arms manipulate a blue circular tray in a ball-balancing experiment.">
+            </picture>
+            <figcaption><h3>Ball balancing <span>8× playback</span></h3><p>Two arms manipulate a ball-balancing tray. The full recording is available below.</p><a href="static/videos/general-manipulation/franka-ball-balancing.mp4" target="_blank" rel="noopener">Open full recording</a></figcaption>
+          </figure>
+        </div>
+      </div>
     </section>
 
     <section id="citation" class="citation-section"><div class="page-width citation-inner"><div><p class="eyebrow">CITATION</p><h2>RUA-Folder</h2></div><div class="citation-code"><button id="copy-citation" type="button">Copy BibTeX</button><pre id="bibtex-code"><code>@article{ruafolder2026,

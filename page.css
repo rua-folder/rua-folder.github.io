@@ -248,3 +248,15 @@ pre { margin: 0; padding: 1.3rem; background: #11253d; color: #d4e5fa; overflow:
   .fold-film.is-replaying .film-title, .fold-film.is-replaying .film-nav,
   .fold-film.is-replaying .film-footer { transform: none; transition: none; }
 }
+
+.general-manipulation-section { background: #fff; border-top: 1px solid var(--rule); }
+.general-demo-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem; }
+.general-demo { margin: 0; min-width: 0; }
+.general-demo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #eef1f3; }
+.general-demo figcaption { padding-top: 1.25rem; }
+.general-demo h3 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem; margin: 0; color: var(--primary-strong); font-size: 1.4rem; font-weight: 600; }
+.general-demo h3 span { color: var(--muted); font-size: .875rem; font-weight: 400; }
+.general-demo p { margin: .5rem 0 .75rem; color: var(--muted); font-size: 1rem; line-height: 1.6; }
+.general-demo a { color: var(--primary-strong); font-size: .9375rem; text-underline-offset: 4px; }
+.general-demo a:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+@media (max-width: 720px) { .general-demo-grid { grid-template-columns: 1fr; gap: 2.5rem; } }

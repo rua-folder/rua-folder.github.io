@@ -19,3 +19,7 @@ python3 -m http.server 8000
 ```
 
 Then open `http://localhost:8000`.
+
+## Additional Franka demonstrations
+
+The final content section shows writing and ball-balancing experiments as looping WebP animations, with links to their recordings. The ball-balancing animation plays the complete camera recording at 8× speed; the linked MP4 retains its original timing. The writing animation preserves the supplied 28-second edit, including the final result photograph. Reduced-motion preferences show static previews.
