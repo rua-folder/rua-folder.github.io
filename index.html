@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robot-Use Agents Enable Zero-Shot Clothes Folding on Real Robots</title>
+  <meta name="description" content="RUA-Folder checks the route, grasped layers, and alignment before irreversible folding actions on a real dual-arm robot.">
+  <meta name="keywords" content="robot-use agents, cloth folding, robot manipulation, vision-language models, real robot">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Robot-Use Agents Enable Zero-Shot Clothes Folding on Real Robots">
+  <meta property="og:description" content="Zero-shot folding across four garment categories on a real robot with checks before irreversible actions.">
+  <meta property="og:image" content="static/images/purple-trial/before-release.jpg">
+  <link rel="icon" type="image/svg+xml" href="static/images/rua-favicon.svg">
+  <link rel="stylesheet" href="page.css?v=demo-before-01-9">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <main id="main">
+    <section id="top" class="fold-film" aria-labelledby="paper-title">
+      <video id="fold-video" playsinline muted preload="none" poster="static/images/purple-trial/before-release.jpg" aria-label="Overhead camera observations from large purple T-shirt trial 5">
+        <source src="static/videos/purple-trial-5.mp4" type="video/mp4">
+      </video>
+      <nav class="film-nav" aria-label="Project resources">
+        <a class="film-brand" href="#top">RUA-Folder</a>
+        <div>
+          <a data-link="paper" href="static/pdfs/main.pdf">Paper</a>
+          <a data-link="supplementary" href="static/pdfs/supplementary.pdf">Supplementary</a>
+          <a data-link="arxiv" hidden>arXiv</a>
+          <a data-link="code" hidden>Code</a>
+        </div>
+      </nav>
+      <div class="film-title">
+        <h1 id="paper-title">RUA-Folder</h1>
+        <p class="film-subtitle"><span>Robot-Use Agents</span> <span>Enable Zero-Shot Clothes Folding</span> <span>on Real Robots</span></p>
+      </div>
+      <p class="film-caption" id="film-caption" hidden>Checking alignment before release</p>
+      <div class="film-playback">
+        <button id="film-play" type="button" aria-controls="fold-video"><span class="play-mark" aria-hidden="true"></span><span class="play-label">Watch the fold</span></button>
+      </div>
+      <div class="film-footer"><small>Purple T-shirt · Trial 5 · Observation replay</small><a href="#research">Explore the research</a></div>
+    </section>
+
+    <section id="research" class="evidence-band page-width" aria-label="Headline results">
+      <div class="evidence-intro">30 REAL-ROBOT TRIALS<br><span>six garments · four categories</span></div>
+      <div class="evidence-stat"><strong>87.3</strong><span>mean score / 100</span></div>
+      <div class="evidence-stat"><strong>90%</strong><span>folding success</span></div>
+      <div class="evidence-stat"><strong>107/110</strong><span>folding steps</span></div>
+      <div class="evidence-stat"><strong>50%</strong><span>flatness bonus</span></div>
+    </section>
+
+    <figure id="folding-demo" class="results-video page-width">
+        <video controls playsinline muted preload="none" poster="static/images/folding-four-panel-poster.jpg" aria-label="Four-panel real-robot garment folding demonstration">
+          <source src="static/videos/teaser.mp4" type="video/mp4">
+          <a href="static/videos/teaser.mp4">Watch the four-panel folding video</a>
+        </video>
+        <figcaption>Real-robot folding across four garments. Sequences are accelerated and synchronized for comparison.</figcaption>
+      </figure>
+
+    <section class="section page-width motivation">
+      <div class="section-head"><span class="section-index">01</span><div><p class="eyebrow">WHY THE TIMING MATTERS</p><h2>A cloth error is recoverable only<br>before the release.</h2></div></div>
+      <p class="section-lede">A conventional execute-then-check loop can discover a bad fold after the gripper has opened. RUA-Folder makes the robot pause while the state can still be corrected.</p>
+      <figure class="full-figure"><img src="static/figures/teaser-2.png" alt="Comparison between conventional execute-then-check and RUA-Folder check-then-commit"></figure>
+      <p class="figure-note">The same real-robot sequence shows the difference between discovering an error after release and checking the route and garment state before committing.</p>
+    </section>
+
+    <section id="method" class="section panel-section">
+      <div class="page-width">
+        <div class="section-head"><span class="section-index">02</span><div><p class="eyebrow">SYSTEM WORKFLOW</p><h2>The agent checks the route,<br>the layers, and the alignment.</h2></div></div>
+        <p class="section-lede">Images, depth, and both arms are registered in one tabletop frame. The VLM selects semantic actions and targets, while the planner and controller expose the few moments when the fold can still be corrected.</p>
+        <figure class="full-figure method-figure"><img src="static/figures/method-overview-2.png" alt="RUA-Folder system overview with observation, planning, semantic actions, verification signals, and pre-commit checks"></figure>
+        <div class="step-row">
+          <article><span>01 / PERCEIVE</span><h3>Ground the target</h3><p>RGB, FFS depth, and robot geometry share a metric tabletop frame.</p></article>
+          <article><span>02 / PREVIEW</span><h3>Validate the full route</h3><p>The planner checks approach, grasp, transfer, laydown, retreat, and collision clearance.</p></article>
+          <article><span>03 / CONFIRM</span><h3>Commit only when ready</h3><p>A fresh image checks layers after the test lift and alignment before release.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section page-width actions-section">
+      <div class="section-head"><span class="section-index">03</span><div><p class="eyebrow">SEMANTIC ACTIONS</p><h2>Four actions cover the<br>folding vocabulary.</h2></div></div>
+      <div class="action-layout"><figure class="full-figure"><img src="static/figures/semantic-actions-2.png" alt="Semantic actions grasp, drag, fold, and smooth"></figure><p>Each action expresses an intended change in the tabletop frame. The VLM changes the garment-specific targets while the planner generates the robot poses and execution phases.</p></div>
+    </section>
+
+    <section id="calibration" class="section panel-section calibration-section">
+      <div class="page-width">
+        <div class="section-head"><span class="section-index">04</span><div><p class="eyebrow">METRIC ALIGNMENT</p><h2>An image target becomes<br>a robot target.</h2></div></div>
+        <p class="section-lede">Three RealSense D435i cameras and both arms share one tabletop frame. RGB calibration, camera–robot registration, and stereo depth alignment connect image targets to the physical workspace.</p>
+        <figure class="full-figure calibration-paper-figure">
+          <a href="static/figures/calibration-paper.png" target="_blank" rel="noopener" aria-label="Open the full-resolution calibration figure">
+            <img src="static/figures/calibration-paper.png" alt="Calibration workflow from the paper: RGB distortion fitting, wrist hand–eye calibration, overhead registration and tabletop alignment; followed by IR stereo calibration, IR-to-RGB registration and calibrated depth reconstruction." loading="lazy">
+          </a>
+          <figcaption>Calibration workflow from the paper. Select the figure to view it at full resolution.</figcaption>
+        </figure>
+        <div class="calibration-validation">
+          <p>Recalibration reduces the reference-board height error from 24.54–24.62 mm to 1.45–1.46 mm.</p>
+          <details><summary>Calibration measurements</summary>
+            <table class="compact-table" data-tex-label="tab:calibration-validation"><thead><tr><th>Metric</th><th>Result</th></tr></thead><tbody><tr><td>RGB RMSE, left wrist</td><td>0.236 px</td></tr><tr><td>RGB RMSE, right wrist</td><td>0.253 px</td></tr><tr><td>RGB RMSE, overhead</td><td>0.198 px</td></tr><tr><td>IR RMSE, left to right</td><td>0.164 px</td></tr><tr><td>IR RMSE, right to left</td><td>0.158 px</td></tr><tr><td>IR-to-RGB RMSE</td><td>1.143 px</td></tr><tr><td>Board translation disagreement</td><td>3.48 mm</td></tr><tr><td>Board rotation disagreement</td><td>0.99°</td></tr><tr><td>Height error, factory</td><td>24.54–24.62 mm</td></tr><tr><td>Height error, recalibrated</td><td>1.45–1.46 mm</td></tr></tbody></table>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="section page-width results-section">
+      <div class="section-head"><span class="section-index">05</span><div><p class="eyebrow">REAL-ROBOT EVALUATION</p><h2>One RUA folds six garments<br>across four categories.</h2></div></div>
+      <p class="section-lede">The test set was selected after development was complete and the system was frozen. It spans short-sleeved tops, a long-sleeved top, shorts, and long pants.</p>
+      <div class="garment-strip"><figure><img src="static/images/purple-top.png" alt="Large purple short-sleeved top"><figcaption>large top</figcaption></figure><figure><img src="static/images/white-top.png" alt="White short-sleeved top"><figcaption>white top</figcaption></figure><figure><img src="static/images/gray-top.png" alt="Small gray short-sleeved top"><figcaption>small top</figcaption></figure><figure><img src="static/images/green-thermal.png" alt="Green long-sleeved thermal top"><figcaption>long sleeve</figcaption></figure><figure><img src="static/images/yellow-shorts.png" alt="Yellow shorts"><figcaption>shorts</figcaption></figure><figure><img src="static/images/thermal-pants.png" alt="Long thermal pants"><figcaption>long pants</figcaption></figure></div>
+      <div class="why-line"><span>WHY THIS MATTERS</span> The same VLM and reasoning settings are evaluated on the same six garments across all systems.</div>
+      <div class="table-wrap"><table class="main-table" data-tex-label="tab:main-results"><thead><tr><th>Method</th><th>Garments</th><th>Trials</th><th>Total score<br>(0–100)</th><th>Success<br>(%)</th><th>Bonus<br>(%)</th><th>Time<br>(min)</th><th>VLM<br>calls</th><th>Tool<br>calls</th><th>Tokens<br>(10³)</th></tr></thead><tbody><tr><td data-label="Method">CLASP</td><td data-label="Garments">6</td><td data-label="Trials">30</td><td data-label="Total score">0.0</td><td data-label="Success">0</td><td data-label="Bonus">0</td><td data-label="Time">3.89</td><td data-label="VLM calls">12.8</td><td data-label="Tool calls">26.3</td><td data-label="Tokens">16.3</td></tr><tr><td data-label="Method">ReKep</td><td data-label="Garments">6</td><td data-label="Trials">30</td><td data-label="Total score">0.0</td><td data-label="Success">0</td><td data-label="Bonus">0</td><td data-label="Time">3.89</td><td data-label="VLM calls">1.0</td><td data-label="Tool calls">13.7</td><td data-label="Tokens">4.0</td></tr><tr><td data-label="Method">RoboDawn</td><td data-label="Garments">6</td><td data-label="Trials">30</td><td data-label="Total score">2.3</td><td data-label="Success">0</td><td data-label="Bonus">0</td><td data-label="Time">14.49</td><td data-label="VLM calls">32.9</td><td data-label="Tool calls">332.6</td><td data-label="Tokens">1121.1</td></tr><tr class="proposed"><td data-label="Method"><strong>RUA-Folder</strong></td><td data-label="Garments">6</td><td data-label="Trials">30</td><td data-label="Total score"><strong>87.3</strong></td><td data-label="Success"><strong>90</strong></td><td data-label="Bonus"><strong>50</strong></td><td data-label="Time">22.96</td><td data-label="VLM calls">117.7</td><td data-label="Tool calls">117.7</td><td data-label="Tokens">17047.1</td></tr></tbody></table></div>
+    </section>
+
+    <section class="section panel-section ablation-section">
+      <div class="page-width">
+        <div class="section-head"><span class="section-index">06</span><div><p class="eyebrow">COMPONENT ABLATION</p><h2>The checks account for the<br>difference between acting and finishing.</h2></div></div>
+        <p class="section-lede">On the large purple top, removing checks before irreversible steps lowers the mean score from 88.0 to 56.0. Removing Skill guidance lowers it to 32.0, while removing spatial perception gives 76.0.</p>
+        <div class="ablation-layout"><div class="table-wrap"><table class="ablation-table" data-tex-label="tab:ablations"><thead><tr><th>Metric</th><th>Full</th><th>w/o spatial<br>perception</th><th>w/o Skill<br>guidance</th><th>w/o checks before<br>irreversible steps</th></tr></thead><tbody><tr><td data-label="Metric">Total score</td><td data-label="Full"><strong>88.0</strong></td><td data-label="w/o spatial perception">76.0</td><td data-label="w/o Skill guidance">32.0</td><td data-label="w/o checks">56.0</td></tr><tr><td data-label="Metric">Success (%)</td><td data-label="Full">80</td><td data-label="w/o spatial perception">60</td><td data-label="w/o Skill guidance">0</td><td data-label="w/o checks">0</td></tr><tr><td data-label="Metric">Bonus (%)</td><td data-label="Full">60</td><td data-label="w/o spatial perception">20</td><td data-label="w/o Skill guidance">0</td><td data-label="w/o checks">0</td></tr><tr><td data-label="Metric">Time (min)</td><td data-label="Full">20.98</td><td data-label="w/o spatial perception">21.59</td><td data-label="w/o Skill guidance">9.23</td><td data-label="w/o checks">9.17</td></tr><tr><td data-label="Metric">VLM calls</td><td data-label="Full">111.2</td><td data-label="w/o spatial perception">117.8</td><td data-label="w/o Skill guidance">50.8</td><td data-label="w/o checks">49.2</td></tr><tr><td data-label="Metric">Tool calls</td><td data-label="Full">111.2</td><td data-label="w/o spatial perception">117.6</td><td data-label="w/o Skill guidance">50.8</td><td data-label="w/o checks">49.2</td></tr><tr><td data-label="Metric">Tokens (10³)</td><td data-label="Full">15147</td><td data-label="w/o spatial perception">12469</td><td data-label="w/o Skill guidance">2405</td><td data-label="w/o checks">2076</td></tr></tbody></table></div><figure class="full-figure scoring-figure"><img src="static/figures/scoring-examples-2.png" alt="Scoring examples for the large purple top"><figcaption>Step credit preserves the garment outline. The independent flatness bonus is awarded after release.</figcaption></figure></div>
+      </div>
+    </section>
+
+    <section class="section page-width closing-section">
+      <div class="closing-grid"><div><p class="eyebrow">LIMITATIONS</p><h2>Neatness remains<br>the open problem.</h2></div><div><p>Every trial starts with one garment laid flat. Only 15 of 30 trials earn the flatness bonus, and execution takes 22.96 minutes per trial on average. The next challenge is deciding which stages need another observation without losing the opportunity to correct the fold.</p></div></div>
+    </section>
+
+    <section id="citation" class="citation-section"><div class="page-width citation-inner"><div><p class="eyebrow">CITATION</p><h2>RUA-Folder</h2><p class="citation-note">Author and arXiv metadata will be filled before release.</p></div><div class="citation-code"><button id="copy-citation" type="button">Copy BibTeX</button><pre id="bibtex-code"><code>@article{ruafolder2026,
+  title   = {Robot-Use Agents Enable Zero-Shot Clothes Folding on Real Robots},
+  author  = {Author list to be added},
+  year    = {2026}
+}</code></pre></div></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="page-width"><span>RUA-FOLDER · REAL-ROBOT CLOTH MANIPULATION</span><nav aria-label="Page sections"><a href="#method">Method</a> · <a href="#results">Results</a> · <a href="#citation">Citation</a></nav></div></footer>
+  <script src="site-config.js"></script><script src="page.js?v=film-centered-3"></script>
+</body>
+</html>
