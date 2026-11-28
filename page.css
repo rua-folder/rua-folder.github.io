@@ -219,3 +219,32 @@ pre { margin: 0; padding: 1.3rem; background: #11253d; color: #d4e5fa; overflow:
 @media (max-width: 650px) {
   .film-authors { max-width: 350px; margin-top: 1rem; font-size: .875rem; gap: .25rem 1rem; }
 }
+
+/* Clear the camera view while keeping playback controls available. */
+.fold-film .film-title,
+.fold-film .film-nav,
+.fold-film .film-footer {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  transition: transform 600ms cubic-bezier(.22, 1, .36, 1), opacity 400ms ease, visibility 0s;
+}
+.fold-film.is-replaying .film-title,
+.fold-film.is-replaying .film-nav,
+.fold-film.is-replaying .film-footer {
+  opacity: 0;
+  transform: translateY(90px);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 600ms cubic-bezier(.4, 0, .2, 1), opacity 400ms ease, visibility 0s 600ms;
+}
+.fold-film::before { transition: opacity 600ms ease; }
+.fold-film.is-replaying::before { opacity: .1; }
+.fold-film #film-play { border-radius: 30px; transition: background-color 400ms ease, box-shadow 400ms ease; }
+.fold-film.is-replaying #film-play { background: #080d12d9; box-shadow: 0 0 0 10px #080d12d9; }
+@media (prefers-reduced-motion: reduce) {
+  .fold-film .film-title, .fold-film .film-nav, .fold-film .film-footer,
+  .fold-film::before, .fold-film #film-play { transition: none; }
+  .fold-film.is-replaying .film-title, .fold-film.is-replaying .film-nav,
+  .fold-film.is-replaying .film-footer { transform: none; transition: none; }
+}
