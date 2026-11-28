@@ -4,7 +4,7 @@ This directory is a standalone, buildless project page for GitHub Pages. It was 
 
 ## Before release
 
-Edit `site-config.js` with the final author list, affiliation, arXiv URL, and code repository URL. Replace the temporary BibTeX author line in `index.html` with the final citation. The page hides the arXiv button until a URL is supplied.
+Edit `site-config.js` with the affiliation, arXiv URL, and code repository URL. Add the arXiv identifier to the citation in `index.html` when available. The page hides the arXiv button until a URL is supplied.
 
 The page includes local copies of the manuscript and supplementary PDFs, converted paper figures under `static/figures/`, the demonstration video, and garment photographs under `static/`, so it can be copied into a separate Pages repository without changing relative paths.
 

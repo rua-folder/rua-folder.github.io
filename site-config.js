@@ -1,7 +1,7 @@
 window.RUA_CONFIG = {
   title: "Robot-Use Agents Enable Zero-Shot Clothes Folding on Real Robots",
   shortTitle: "RUA-Folder",
-  authors: [],
+  authors: ["Kejin Wang", "Zeyu Wei", "Runqi Yin", "Yi Zhang", "Meng-Hao Guo"],
   affiliation: "",
   links: {
     paper: "static/pdfs/main.pdf",
