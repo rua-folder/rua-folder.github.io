@@ -11,7 +11,7 @@
   <meta property="og:description" content="Zero-shot folding across four garment categories on a real robot with checks before irreversible actions.">
   <meta property="og:image" content="static/images/purple-trial/before-release.jpg">
   <link rel="icon" type="image/svg+xml" href="static/images/rua-favicon.svg">
-  <link rel="stylesheet" href="page.css?v=replay-exit-11">
+  <link rel="stylesheet" href="page.css?v=four-panel-animation-12">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -55,13 +55,13 @@
       <div class="evidence-stat"><strong>50%</strong><span>flatness bonus</span></div>
     </section>
 
-    <figure id="folding-demo" class="results-video page-width">
-        <video controls playsinline muted preload="none" poster="static/images/folding-four-panel-poster.jpg" aria-label="Four-panel real-robot garment folding demonstration">
-          <source src="static/videos/teaser.mp4" type="video/mp4">
-          <a href="static/videos/teaser.mp4">Watch the four-panel folding video</a>
-        </video>
-        <figcaption>Real-robot folding across four garments. Sequences are accelerated and synchronized for comparison.</figcaption>
-      </figure>
+    <figure id="folding-demo" class="results-animation page-width">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="static/images/folding-four-panel-poster.jpg">
+        <img src="static/images/folding-four-panel.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Looping four-panel demonstration of the robot folding four garments.">
+      </picture>
+      <figcaption>Real-robot folding across four garments. Sequences are accelerated and synchronized for comparison.</figcaption>
+    </figure>
 
     <section class="section page-width motivation">
       <div class="section-head"><span class="section-index">01</span><div><p class="eyebrow">WHY THE TIMING MATTERS</p><h2>A cloth error is recoverable only<br>before the release.</h2></div></div>

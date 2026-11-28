@@ -208,9 +208,9 @@ pre { margin: 0; padding: 1.3rem; background: #11253d; color: #d4e5fa; overflow:
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .001ms !important; animation-duration: .001ms !important; } }
 
-.results-video { margin: 2.5rem auto 0; }
-.results-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #101212; }
-.results-video figcaption { margin-top: .85rem; font-size: .875rem; line-height: 1.6; color: var(--muted); }
+.results-animation { margin: 2.5rem auto 0; }
+.results-animation img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #101212; }
+.results-animation figcaption { margin-top: .85rem; font-size: .875rem; line-height: 1.6; color: var(--muted); }
 
 .film-authors { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem 1.25rem; max-width: 850px; margin: 1.25rem auto 0; font-size: 1rem; line-height: 1.6; }
 .film-authors a { color: #fff; text-decoration: none; text-underline-offset: 4px; }

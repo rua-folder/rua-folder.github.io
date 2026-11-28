@@ -8,7 +8,7 @@ Edit `site-config.js` with the affiliation, arXiv URL, and code repository URL. 
 
 The page includes local copies of the manuscript and supplementary PDFs, converted paper figures under `static/figures/`, the demonstration video, and garment photographs under `static/`, so it can be copied into a separate Pages repository without changing relative paths.
 
-The opening screen uses the approved video overlay and title treatment. The synchronized four-panel folding video appears before section 01, and section 04 uses the calibration figure from the paper.
+The opening screen uses the approved video overlay and title treatment. The synchronized four-panel folding animation loops automatically before section 01, and section 04 uses the calibration figure from the paper.
 
 ## Local preview
 
