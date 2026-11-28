@@ -211,3 +211,11 @@ pre { margin: 0; padding: 1.3rem; background: #11253d; color: #d4e5fa; overflow:
 .results-video { margin: 2.5rem auto 0; }
 .results-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #101212; }
 .results-video figcaption { margin-top: .85rem; font-size: .875rem; line-height: 1.6; color: var(--muted); }
+
+.film-authors { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem 1.25rem; max-width: 850px; margin: 1.25rem auto 0; font-size: 1rem; line-height: 1.6; }
+.film-authors a { color: #fff; text-decoration: none; text-underline-offset: 4px; }
+.film-authors a:hover { text-decoration: underline; }
+.film-authors a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+@media (max-width: 650px) {
+  .film-authors { max-width: 350px; margin-top: 1rem; font-size: .875rem; gap: .25rem 1rem; }
+}

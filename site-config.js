@@ -4,7 +4,7 @@ window.RUA_CONFIG = {
   authors: ["Kejin Wang", "Zeyu Wei", "Runqi Yin", "Yi Zhang", "Meng-Hao Guo"],
   affiliation: "",
   links: {
-    paper: "static/pdfs/main.pdf",
+    paper: "static/pdfs/main.pdf?v=authors-20261128",
     arxiv: "",
     code: "",
     supplementary: "static/pdfs/supplementary.pdf",
