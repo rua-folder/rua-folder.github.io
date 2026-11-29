@@ -1,5 +1,3 @@
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 function applyConfig() {
   const config = window.RUA_CONFIG || {};
   const links = config.links || {};
@@ -17,13 +15,6 @@ function applyConfig() {
     affiliation.textContent = config.affiliation;
     affiliation.hidden = false;
   }
-}
-
-function setupTeaser() {
-  const video = document.querySelector('#teaser-video');
-  if (!video) return;
-  if (reduceMotion) { video.removeAttribute('autoplay'); video.pause(); return; }
-  video.play().catch(() => {});
 }
 
 function setupViewer() {
@@ -95,6 +86,5 @@ function setupCopyBibTeX() {
 }
 
 applyConfig();
-setupTeaser();
 setupViewer();
 setupCopyBibTeX();

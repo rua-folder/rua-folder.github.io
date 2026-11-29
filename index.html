@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
-  <link rel="stylesheet" href="page.css?v=paper-3">
+  <link rel="stylesheet" href="page.css?v=demos-4">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -25,10 +25,10 @@
       <a class="brand" href="#top">RUA-<span>Folder</span></a>
       <ul>
         <li><a href="#abstract">Abstract</a></li>
+        <li><a href="#demos">Demos</a></li>
         <li><a href="#idea">Idea</a></li>
         <li><a href="#method">Method</a></li>
         <li><a href="#results">Results</a></li>
-        <li><a href="#beyond">Beyond Folding</a></li>
         <li><a href="#citation">BibTeX</a></li>
       </ul>
     </div>
@@ -67,23 +67,14 @@
       </div>
     </header>
 
-    <!-- Teaser -->
-    <section class="teaser">
-      <div class="wrap teaser-grid">
-        <figure>
-          <video class="media" id="teaser-video" muted loop playsinline autoplay preload="metadata" poster="static/images/folding-four-panel-poster.jpg" aria-label="Four overhead views of the robot folding four different garments">
-            <source src="static/videos/teaser.mp4" type="video/mp4">
-          </video>
-          <figcaption>Overhead cameras, four garments; sequences accelerated and synchronized.</figcaption>
-        </figure>
-        <div>
-          <p class="tldr">A robot-use agent that <b>checks before every irreversible step</b>: it previews the planned route before the grasp, confirms the grasped layers after a test lift, and checks the alignment <b>before it lets go</b>.</p>
-          <div class="stats">
-            <div class="stat hl"><div class="num">87.3<small>/100</small></div><div class="lbl">mean score over 30 real-robot trials; best prior RUA 2.3</div></div>
-            <div class="stat"><div class="num">90<small>%</small></div><div class="lbl">folding success, 27 of 30 trials</div></div>
-            <div class="stat"><div class="num">107<small>/110</small></div><div class="lbl">folding steps completed</div></div>
-            <div class="stat"><div class="num">88<span class="arrow">→</span>56</div><div class="lbl">score without checks before irreversible steps</div></div>
-          </div>
+    <section class="teaser" aria-label="Headline results">
+      <div class="wrap">
+        <p class="tldr">A robot-use agent that <b>checks before every irreversible step</b>: it previews the planned route before the grasp, confirms the grasped layers after a test lift, and checks the alignment <b>before it lets go</b>.</p>
+        <div class="stats">
+          <div class="stat hl"><div class="num">87.3<small>/100</small></div><div class="lbl">mean score over 30 real-robot trials; best prior RUA 2.3</div></div>
+          <div class="stat"><div class="num">90<small>%</small></div><div class="lbl">folding success, 27 of 30 trials</div></div>
+          <div class="stat"><div class="num">107<small>/110</small></div><div class="lbl">folding steps completed</div></div>
+          <div class="stat"><div class="num">88<span class="arrow">→</span>56</div><div class="lbl">score without checks before irreversible steps</div></div>
         </div>
       </div>
     </section>
@@ -97,7 +88,35 @@
           <p>RUA-Folder is built around the moment at which the agent checks its decisions. An RUA that executes first and checks afterwards sees an error on a real garment only after the gripper has let go, when it can no longer be corrected in place. With images, depth, and both arms aligned in one metric space, RUA-Folder instead previews a trajectory planned for the whole fold before the grasp, confirms the grasped layers after a short test lift, and checks the alignment before release, adjusting while it still holds the garment.</p>
           <p>On a dual-arm robot, it folds six garments in four categories, averaging 87.3/100 over 30 trials, with a 90% folding success rate and a 50% flatness bonus rate, while, on the same six garments, CLASP and ReKep each score zero and RoboDawn averages 2.3. On one garment, removing checks before irreversible steps lowers the mean score from 88 to 56.</p>
         </div>
+      </div>
+    </section>
 
+    <section class="section" id="demos">
+      <div class="wrap">
+        <h2>Real-Robot Demos</h2>
+        <div class="demos">
+          <figure class="demo-folding">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="static/images/folding-four-panel-poster.jpg">
+              <img class="media" src="static/images/folding-four-panel.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Four overhead views of the robot folding four different garments.">
+            </picture>
+            <figcaption><b>Clothes folding.</b> Four garments shown in synchronized, accelerated sequences. <button class="textlink" type="button" data-video="static/videos/teaser.mp4" data-caption="Clothes folding · four synchronized trials">Play video</button></figcaption>
+          </figure>
+          <figure>
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="static/images/general-manipulation/writing-poster.jpg">
+              <img class="media" src="static/images/general-manipulation/writing.webp" width="960" height="540" loading="lazy" decoding="async" alt="A Franka robot writes a sentence with a pen, followed by a photograph of the written result.">
+            </picture>
+            <figcaption><b>Writing.</b> A recorded writing sequence, followed by a photograph of the result. <button class="textlink" type="button" data-video="static/videos/general-manipulation/franka-writing.mp4" data-caption="Writing · Franka · recorded edit with the written result">Play video</button></figcaption>
+          </figure>
+          <figure>
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="static/images/general-manipulation/ball-poster.jpg">
+              <img class="media" src="static/images/general-manipulation/ball-balancing.webp" width="960" height="540" loading="lazy" decoding="async" alt="Two Franka arms manipulate a blue circular tray in a ball-balancing experiment.">
+            </picture>
+            <figcaption><b>Ball balancing.</b> Two arms tilt a tray to guide a ball (preview shown at 8×). <button class="textlink" type="button" data-video="static/videos/general-manipulation/franka-ball-balancing.mp4" data-caption="Ball balancing · two Franka arms · full recording, original speed">Play full recording</button></figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -270,34 +289,6 @@
       </div>
     </section>
 
-    <!-- Beyond folding -->
-    <section class="section" id="beyond">
-      <div class="wrap">
-        <h2>Beyond Folding</h2>
-        <div class="prose">
-          <p>The same RUA also supports general-purpose manipulation. These additional experiments on the Franka platform show writing and ball balancing.</p>
-        </div>
-      </div>
-      <div class="wrap">
-        <div class="demos">
-          <figure>
-            <picture>
-              <source media="(prefers-reduced-motion: reduce)" srcset="static/images/general-manipulation/writing-poster.jpg">
-              <img class="media" src="static/images/general-manipulation/writing.webp" width="960" height="540" loading="lazy" decoding="async" alt="A Franka robot writes a sentence with a pen, followed by a photograph of the written result.">
-            </picture>
-            <figcaption><b>Writing.</b> A recorded writing sequence, followed by a photograph of the result. <button class="textlink" type="button" data-video="static/videos/general-manipulation/franka-writing.mp4" data-caption="Writing · Franka · recorded edit with the written result">Play video</button></figcaption>
-          </figure>
-          <figure>
-            <picture>
-              <source media="(prefers-reduced-motion: reduce)" srcset="static/images/general-manipulation/ball-poster.jpg">
-              <img class="media" src="static/images/general-manipulation/ball-balancing.webp" width="960" height="540" loading="lazy" decoding="async" alt="Two Franka arms manipulate a blue circular tray in a ball-balancing experiment.">
-            </picture>
-            <figcaption><b>Ball balancing.</b> Two arms tilt a tray to guide a ball (preview shown at 8×). <button class="textlink" type="button" data-video="static/videos/general-manipulation/franka-ball-balancing.mp4" data-caption="Ball balancing · two Franka arms · full recording, original speed">Play full recording</button></figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
     <!-- Limitations -->
     <section class="section" id="limitations">
       <div class="wrap">
@@ -340,6 +331,6 @@
   </dialog>
 
   <script src="site-config.js?v=affiliation-20261129"></script>
-  <script src="page.js?v=paper-1"></script>
+  <script src="page.js?v=demos-2"></script>
 </body>
 </html>

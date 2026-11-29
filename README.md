@@ -8,7 +8,7 @@ Edit `site-config.js` with the affiliation, arXiv URL, and code repository URL. 
 
 The page includes local copies of the manuscript and supplementary PDFs, converted paper figures under `static/figures/`, the demonstration video, and garment photographs under `static/`, so it can be copied into a separate Pages repository without changing relative paths.
 
-The opening screen uses the approved video overlay and title treatment. The synchronized four-panel folding animation loops automatically before section 01, and section 04 uses the calibration figure from the paper.
+The synchronized four-panel folding animation appears immediately after the abstract, alongside the writing and ball-balancing demonstrations.
 
 ## Local preview
 
@@ -22,4 +22,4 @@ Then open `http://localhost:8000`.
 
 ## Additional Franka demonstrations
 
-The final content section shows writing and ball-balancing experiments as looping WebP animations, with links to their recordings. The ball-balancing animation plays the complete camera recording at 8× speed; the linked MP4 retains its original timing. The writing animation preserves the supplied 28-second edit, including the final result photograph. Reduced-motion preferences show static previews.
+The demos section shows writing and ball-balancing experiments as looping WebP animations, with links to their recordings. The ball-balancing animation plays the complete camera recording at 8× speed; the linked MP4 retains its original timing. The writing animation preserves the supplied 28-second edit, including the final result photograph. Reduced-motion preferences show static previews.
