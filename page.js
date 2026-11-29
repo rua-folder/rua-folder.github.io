@@ -12,144 +12,18 @@ function applyConfig() {
       element.hidden = true;
     }
   });
+  const affiliation = document.querySelector('#affiliation');
+  if (affiliation && config.affiliation) {
+    affiliation.textContent = config.affiliation;
+    affiliation.hidden = false;
+  }
 }
 
-function formatClock(seconds) {
-  const minutes = Math.floor(seconds / 60);
-  return `${String(minutes).padStart(2, '0')}:${(seconds - minutes * 60).toFixed(1).padStart(4, '0')}`;
-}
-
-function setupHeroVideo() {
-  const video = document.querySelector('#hero-video');
-  const clock = document.querySelector('#hero-clock');
-  if (reduceMotion) return;
+function setupTeaser() {
+  const video = document.querySelector('#teaser-video');
+  if (!video) return;
+  if (reduceMotion) { video.removeAttribute('autoplay'); video.pause(); return; }
   video.play().catch(() => {});
-  const tick = () => {
-    clock.textContent = formatClock(video.currentTime);
-    if ('requestVideoFrameCallback' in video) video.requestVideoFrameCallback(tick);
-  };
-  if ('requestVideoFrameCallback' in video) video.requestVideoFrameCallback(tick);
-  else video.addEventListener('timeupdate', tick);
-}
-
-// Scale a one-line wordmark so it spans its container exactly.
-function fitWordmarks() {
-  document.querySelectorAll('.hero-wordmark, .footer-mark').forEach((element) => {
-    element.style.display = 'inline-block';
-    element.style.fontSize = '100px';
-    const natural = element.getBoundingClientRect().width;
-    element.style.display = '';
-    const target = element.parentElement.clientWidth;
-    if (natural) element.style.fontSize = `${(100 * target) / natural}px`;
-  });
-}
-
-function splitWords(root) {
-  const words = [];
-  [...root.childNodes].forEach((node) => {
-    if (node.nodeType === Node.TEXT_NODE) {
-      const fragment = document.createDocumentFragment();
-      node.textContent.split(/(\s+)/).forEach((part) => {
-        if (!part) return;
-        if (/^\s+$/.test(part)) { fragment.appendChild(document.createTextNode(part)); return; }
-        const span = document.createElement('span');
-        span.className = 'w';
-        span.textContent = part;
-        fragment.appendChild(span);
-        words.push(span);
-      });
-      node.replaceWith(fragment);
-    } else if (node.nodeType === Node.ELEMENT_NODE) {
-      words.push(...splitWords(node));
-    }
-  });
-  return words;
-}
-
-function setupScrollEffects() {
-  const nav = document.querySelector('#nav');
-  const links = [...document.querySelectorAll('.nav-links a')];
-  const targets = links.map(link => document.querySelector(link.getAttribute('href')));
-  const statements = [...document.querySelectorAll('[data-words]')].map(element => ({ element, words: splitWords(element) }));
-  const scrolly = document.querySelector('#scrolly');
-  const frames = [...scrolly.querySelectorAll('.frame-img')];
-  const steps = [...scrolly.querySelectorAll('.step')];
-  const stepList = scrolly.querySelector('#steps');
-  const time = scrolly.querySelector('#scrolly-time');
-  const status = scrolly.querySelector('#scrolly-status');
-  const pinned = window.matchMedia('(min-width: 921px)');
-  let activeStep = -1;
-  let queued = false;
-
-  function setStep(index) {
-    if (index === activeStep) return;
-    activeStep = index;
-    frames.forEach((frame, i) => frame.classList.toggle('is-active', i === index));
-    steps.forEach((step, i) => {
-      step.classList.toggle('is-active', i === index);
-      step.classList.toggle('is-done', i < index);
-    });
-    time.textContent = formatClock(Number(steps[index].dataset.time));
-    status.textContent = steps[index].dataset.status;
-  }
-
-  function update() {
-    queued = false;
-    const vh = window.innerHeight;
-    nav.classList.toggle('is-scrolled', window.scrollY > 40);
-
-    let current = -1;
-    targets.forEach((target, i) => { if (target.getBoundingClientRect().top < vh * 0.35) current = i; });
-    links.forEach((link, i) => link.classList.toggle('is-current', i === current));
-
-    statements.forEach(({ element, words }) => {
-      const rect = element.getBoundingClientRect();
-      const progress = reduceMotion ? 1 : Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / (rect.height + vh * 0.3)));
-      const lit = Math.round(progress * words.length);
-      words.forEach((word, i) => word.classList.toggle('is-lit', i < lit));
-    });
-
-    if (pinned.matches) {
-      const rect = scrolly.getBoundingClientRect();
-      const progress = Math.min(1, Math.max(0, -rect.top / (rect.height - vh)));
-      stepList.style.setProperty('--p', progress.toFixed(3));
-      setStep(Math.min(steps.length - 1, Math.floor(progress * steps.length)));
-    }
-  }
-  const request = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
-  window.addEventListener('scroll', request, { passive: true });
-  window.addEventListener('resize', request);
-  update();
-}
-
-function countUp(element) {
-  const target = Number(element.dataset.count);
-  if (reduceMotion) return;
-  const start = performance.now();
-  const duration = 1500;
-  const frame = (now) => {
-    const t = Math.min(1, (now - start) / duration);
-    element.textContent = (target * (1 - Math.pow(1 - t, 3))).toFixed(1);
-    if (t < 1) requestAnimationFrame(frame);
-  };
-  requestAnimationFrame(frame);
-}
-
-function setupReveal() {
-  const items = document.querySelectorAll('[data-reveal]');
-  const reveal = (element) => {
-    element.classList.add('is-in');
-    element.querySelectorAll('[data-count]').forEach(countUp);
-  };
-  if (reduceMotion || !('IntersectionObserver' in window)) { items.forEach(reveal); return; }
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      reveal(entry.target);
-      observer.unobserve(entry.target);
-    });
-  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
-  items.forEach(item => observer.observe(item));
 }
 
 function setupViewer() {
@@ -195,7 +69,7 @@ function setupCopyBibTeX() {
     button.classList.toggle('is-copied', label === 'Copied');
     window.clearTimeout(timer);
     timer = window.setTimeout(() => {
-      button.textContent = 'Copy BibTeX';
+      button.textContent = 'Copy';
       button.classList.remove('is-copied');
     }, 1600);
   }
@@ -221,11 +95,6 @@ function setupCopyBibTeX() {
 }
 
 applyConfig();
-setupHeroVideo();
-fitWordmarks();
-document.fonts.ready.then(fitWordmarks);
-window.addEventListener('resize', fitWordmarks);
-setupScrollEffects();
-setupReveal();
+setupTeaser();
 setupViewer();
 setupCopyBibTeX();
